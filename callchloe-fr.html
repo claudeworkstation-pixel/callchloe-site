@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>callchloe.ai — Ne manquez plus jamais un appel de visite</title>
+  <meta name="description" content="Ne manquez plus jamais un appel client. Chloé est votre secrétaire IA en immobilier — répond aux appels 24h/7j, qualifie les prospects, réserve les rendez-vous. Essayez la démo : +1(888)514-5399" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --brand: #2563EB;
+      --brand-light: #3B82F6;
+      --brand-dark: #1D4ED8;
+      --brand-bg: #EFF6FF;
+      --gold: #F59E0B;
+      --dark: #0F172A;
+      --mid: #334155;
+      --muted: #94A3B8;
+      --border: #E2E8F0;
+      --light: #F8FAFC;
+      --white: #FFFFFF;
+      --green: #10B981;
+      --red: #EF4444;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { font-family:'DM Sans',sans-serif; color:var(--dark); background:var(--white); overflow-x:hidden; -webkit-font-smoothing:antialiased; }
+
+    @keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes slideInRight { from{opacity:0;transform:translateX(30px)} to{opacity:1;transform:translateX(0)} }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+    @keyframes pulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.5);opacity:.4} }
+    @keyframes ping { 75%,100%{transform:scale(1.5);opacity:0} }
+    @keyframes waveform { 0%,100%{height:4px} 50%{height:20px} }
+    @keyframes eqBar { 0%,100%{height:4px} 50%{height:100%} }
+    .reveal { opacity:0; transform:translateY(28px); transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1); }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+
+    /* ═══ NAV ═══ */
+    nav { position:fixed; top:0; left:0; right:0; z-index:999; background:rgba(255,255,255,.94); backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); border-bottom:1px solid var(--border); padding:0 5%; height:72px; display:flex; align-items:center; justify-content:space-between; transition:box-shadow .3s; }
+    nav.scrolled { box-shadow:0 2px 20px rgba(15,23,42,.08); }
+    .logo { font-family:'Sora',sans-serif; font-size:20px; font-weight:700; color:var(--dark); text-decoration:none; letter-spacing:-.5px; }
+    .logo span { color:var(--brand); }
+    .nav-links { display:flex; gap:32px; list-style:none; }
+    .nav-links a { font-size:14px; font-weight:500; color:var(--mid); text-decoration:none; transition:color .2s; position:relative; }
+    .nav-links a:hover { color:var(--dark); }
+    .nav-links a::after { content:''; position:absolute; bottom:-4px; left:0; right:0; height:2px; background:var(--brand); transform:scaleX(0); transition:transform .3s; transform-origin:center; }
+    .nav-links a:hover::after { transform:scaleX(1); }
+    .nav-right { display:flex; gap:12px; align-items:center; }
+    .btn-ghost { font-size:14px; font-weight:500; color:var(--mid); text-decoration:none; padding:8px 16px; border-radius:8px; transition:all .2s; }
+    .btn-ghost:hover { background:var(--light); color:var(--dark); }
+    .btn-nav { background:var(--brand); color:white; font-family:'DM Sans',sans-serif; font-size:14px; font-weight:600; padding:10px 22px; border-radius:10px; border:none; cursor:pointer; text-decoration:none; transition:all .2s; }
+    .btn-nav:hover { background:var(--brand-dark); transform:translateY(-1px); }
+    .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:8px; z-index:1001; }
+    .hamburger span { width:22px; height:2px; background:var(--dark); border-radius:2px; transition:all .3s; }
+    .hamburger.open span:nth-child(1) { transform:rotate(45deg) translate(5px,5px); }
+    .hamburger.open span:nth-child(2) { opacity:0; }
+    .hamburger.open span:nth-child(3) { transform:rotate(-45deg) translate(5px,-5px); }
+    .mobile-menu { display:none; position:fixed; inset:0; background:rgba(15,23,42,.97); backdrop-filter:blur(30px); z-index:1000; flex-direction:column; align-items:center; justify-content:center; gap:32px; }
+    .mobile-menu.open { display:flex; }
+    .mobile-menu a { font-family:'Sora',sans-serif; font-size:24px; font-weight:600; color:white; text-decoration:none; }
+
+    /* ═══ BUTTONS ═══ */
+    .btn-primary { background:var(--brand); color:white; padding:16px 32px; border-radius:12px; font-family:'DM Sans',sans-serif; font-size:15px; font-weight:600; border:none; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:8px; transition:all .25s; box-shadow:0 4px 20px rgba(37,99,235,.28); }
+    .btn-primary:hover { background:var(--brand-dark); transform:translateY(-2px); box-shadow:0 8px 32px rgba(37,99,235,.38); }
+    .btn-outline { background:white; color:var(--dark); padding:16px 28px; border-radius:12px; font-family:'DM Sans',sans-serif; font-size:15px; font-weight:500; border:1.5px solid var(--border); cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:8px; transition:all .25s; }
+    .btn-outline:hover { border-color:var(--brand); color:var(--brand); transform:translateY(-2px); }
+
+    /* ═══ HERO ═══ */
+    .hero { min-height:100vh; padding:140px 5% 100px; display:flex; align-items:center; background:linear-gradient(150deg,#F0F7FF 0%,#FFF 45%,#FFFBF0 100%); position:relative; overflow:hidden; }
+    .hero-blob-1 { position:absolute; top:-150px; right:-150px; width:600px; height:600px; background:radial-gradient(circle,rgba(37,99,235,.1) 0%,transparent 70%); border-radius:50%; pointer-events:none; }
+    .hero-blob-2 { position:absolute; bottom:-100px; left:-100px; width:500px; height:500px; background:radial-gradient(circle,rgba(245,158,11,.07) 0%,transparent 70%); border-radius:50%; pointer-events:none; }
+    .hero-inner { max-width:1200px; margin:0 auto; width:100%; display:grid; grid-template-columns:1fr 440px; gap:80px; align-items:center; position:relative; z-index:1; }
+    .hero-badge { display:inline-flex; align-items:center; gap:8px; background:rgba(37,99,235,.08); border:1px solid rgba(37,99,235,.18); color:var(--brand); padding:7px 16px 7px 12px; border-radius:100px; font-size:13px; font-weight:600; margin-bottom:28px; width:fit-content; animation:fadeUp .5s .1s both; }
+    .badge-dot { width:7px; height:7px; background:var(--brand); border-radius:50%; animation:pulse 2s infinite; }
+    .hero h1 { font-family:'Sora',sans-serif; font-size:62px; font-weight:700; line-height:1.08; letter-spacing:-2.5px; color:var(--dark); margin-bottom:24px; animation:fadeUp .6s .2s both; }
+    .hero h1 em { font-style:italic; color:var(--brand); }
+    .hero-sub { font-size:18px; line-height:1.75; color:var(--mid); margin-bottom:44px; max-width:520px; animation:fadeUp .6s .35s both; }
+    .hero-actions { display:flex; gap:14px; align-items:center; flex-wrap:wrap; margin-bottom:48px; animation:fadeUp .6s .5s both; }
+    .hero-trust { display:flex; align-items:center; gap:14px; animation:fadeUp .6s .65s both; }
+    .avatars { display:flex; }
+    .avatars .av { width:34px; height:34px; border-radius:50%; border:2.5px solid white; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:white; margin-left:-9px; }
+    .avatars .av:first-child { margin-left:0; background:linear-gradient(135deg,#60A5FA,#1D4ED8); }
+    .avatars .av:nth-child(2) { background:linear-gradient(135deg,#34D399,#059669); }
+    .avatars .av:nth-child(3) { background:linear-gradient(135deg,#F472B6,#DB2777); }
+    .avatars .av:nth-child(4) { background:linear-gradient(135deg,#FBBF24,#D97706); }
+    .trust-text { font-size:13px; color:var(--muted); line-height:1.5; }
+    .trust-text strong { color:var(--dark); display:block; }
+
+    /* Phone */
+    .hero-visual { animation:fadeUp .8s .4s both; display:flex; justify-content:center; }
+    .phone { width:280px; background:#0F172A; border-radius:44px; padding:14px; box-shadow:0 40px 80px rgba(15,23,42,.25); animation:float 4s ease-in-out infinite; }
+    .phone-screen { background:#1E293B; border-radius:32px; overflow:hidden; min-height:520px; display:flex; flex-direction:column; }
+    .phone-status { background:#0F172A; padding:14px 20px 10px; display:flex; justify-content:space-between; align-items:center; }
+    .phone-time { font-size:13px; font-weight:600; color:white; }
+    .phone-icons span { font-size:11px; color:rgba(255,255,255,.6); }
+    .phone-notch { width:100px; height:26px; background:#0F172A; border-radius:0 0 16px 16px; margin:0 auto; }
+    .incoming-call { padding:32px 18px; display:flex; flex-direction:column; align-items:center; flex:1; }
+    .caller-icon { width:80px; height:80px; border-radius:50%; background:linear-gradient(135deg,#3B82F6,#1D4ED8); display:flex; align-items:center; justify-content:center; margin-bottom:16px; position:relative; }
+    .caller-icon svg { width:32px; height:32px; stroke:white; fill:none; stroke-width:1.5; }
+    .caller-icon::after { content:''; position:absolute; inset:-8px; border-radius:50%; border:2px solid rgba(59,130,246,.3); animation:ping 1.5s infinite; }
+    .caller-name { font-size:20px; font-weight:600; color:white; margin-bottom:4px; }
+    .caller-sub { font-size:12px; color:rgba(255,255,255,.45); margin-bottom:28px; }
+    .chloe-response { background:rgba(37,99,235,.15); border:1px solid rgba(37,99,235,.25); border-radius:16px 16px 4px 16px; padding:14px 16px; width:100%; margin-bottom:12px; }
+    .chloe-label { font-size:10px; font-weight:600; color:var(--brand-light); text-transform:uppercase; letter-spacing:.8px; margin-bottom:6px; display:flex; align-items:center; gap:6px; }
+    .chloe-label::before { content:''; width:6px; height:6px; background:var(--green); border-radius:50%; animation:pulse 1.5s infinite; }
+    .chloe-text { font-size:12.5px; color:rgba(255,255,255,.85); line-height:1.6; }
+    .waveform { display:flex; align-items:center; gap:3px; margin-top:10px; height:20px; }
+    .wave-bar { width:3px; min-height:4px; background:var(--brand-light); border-radius:2px; animation:waveform .8s ease-in-out infinite; }
+    .wave-bar:nth-child(1){animation-delay:0s}.wave-bar:nth-child(2){animation-delay:.1s}.wave-bar:nth-child(3){animation-delay:.2s}.wave-bar:nth-child(4){animation-delay:.3s}.wave-bar:nth-child(5){animation-delay:.2s}.wave-bar:nth-child(6){animation-delay:.1s}.wave-bar:nth-child(7){animation-delay:0s}
+    .call-actions-phone { display:flex; gap:16px; justify-content:center; margin-top:24px; }
+    .call-btn { width:58px; height:58px; border-radius:50%; display:flex; align-items:center; justify-content:center; border:none; }
+    .call-btn.end { background:var(--red); }
+    .call-btn svg { width:22px; height:22px; stroke:white; fill:none; stroke-width:2; }
+    .call-btn.mute { background:rgba(255,255,255,.1); }
+    .call-btn.mute svg { stroke:rgba(255,255,255,.6); stroke-width:1.5; }
+    .hero-notification { position:absolute; bottom:80px; right:calc(5% + 20px); background:white; border-radius:14px; padding:14px 18px; box-shadow:0 8px 30px rgba(15,23,42,.12); display:flex; align-items:center; gap:12px; max-width:280px; animation:slideInRight .5s 1.2s both; border:1px solid var(--border); }
+    .notif-icon { width:40px; height:40px; border-radius:10px; background:linear-gradient(135deg,#D1FAE5,#A7F3D0); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .notif-icon svg { width:18px; height:18px; stroke:var(--green); fill:none; stroke-width:2.5; }
+    .notif-text { font-size:12.5px; color:var(--mid); line-height:1.5; }
+    .notif-text strong { color:var(--dark); font-size:13px; display:block; margin-bottom:2px; }
+
+    /* ═══ PROOF ═══ */
+    .proof-strip { background:var(--dark); padding:28px 5%; display:flex; align-items:center; justify-content:center; gap:48px; flex-wrap:wrap; }
+    .proof-item { display:flex; align-items:center; gap:10px; color:rgba(255,255,255,.6); font-size:14px; font-weight:500; }
+    .proof-item svg { width:18px; height:18px; stroke:rgba(255,255,255,.5); fill:none; stroke-width:1.5; }
+    .proof-item strong { color:white; }
+
+    /* ═══ SHARED ═══ */
+    .section { padding:100px 5%; }
+    .section-inner { max-width:1200px; margin:0 auto; }
+    .eyebrow { font-size:12px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--brand); margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+    .eyebrow::before { content:''; width:24px; height:2px; background:var(--brand); border-radius:2px; }
+    .section-title { font-family:'Sora',sans-serif; font-size:46px; font-weight:700; letter-spacing:-1.5px; line-height:1.12; color:var(--dark); margin-bottom:20px; }
+    .section-sub { font-size:17px; color:var(--mid); line-height:1.7; max-width:560px; }
+
+    /* Card */
+    .card-base { background:var(--light); border:1px solid var(--border); border-radius:20px; padding:36px 32px; transition:all .3s; position:relative; overflow:hidden; }
+    .card-base::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,var(--brand),var(--brand-light)); transform:scaleX(0); transition:transform .35s; transform-origin:left; }
+    .card-base:hover { transform:translateY(-4px); box-shadow:0 12px 40px rgba(15,23,42,.08); }
+    .card-base:hover::before { transform:scaleX(1); }
+    .card-icon { width:52px; height:52px; border-radius:14px; background:var(--brand-bg); display:flex; align-items:center; justify-content:center; margin-bottom:24px; }
+    .card-icon svg { width:24px; height:24px; stroke:var(--brand); fill:none; stroke-width:1.5; }
+    .card-base h3 { font-family:'Sora',sans-serif; font-size:17px; font-weight:600; color:var(--dark); margin-bottom:10px; }
+    .card-base p { font-size:14px; color:var(--mid); line-height:1.7; }
+    .card-badge { display:inline-flex; margin-top:16px; font-size:11px; font-weight:600; padding:4px 12px; border-radius:6px; background:rgba(245,158,11,.1); color:#D97706; border:1px solid rgba(245,158,11,.2); }
+
+    /* ═══ PROBLEM ═══ */
+    .problem-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:60px; }
+
+    /* ═══ HOW IT WORKS ═══ */
+    .how-section { padding:100px 5%; background:var(--dark); }
+    .how-section .eyebrow { color:#60A5FA; } .how-section .eyebrow::before { background:#60A5FA; }
+    .how-section .section-title { color:white; } .how-section .section-sub { color:rgba(255,255,255,.55); }
+    .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:32px; margin-top:64px; position:relative; }
+    .steps::before { content:''; position:absolute; top:36px; left:calc(16.66% + 16px); right:calc(16.66% + 16px); height:2px; background-image:repeating-linear-gradient(90deg,rgba(59,130,246,.5) 0,rgba(59,130,246,.5) 4px,transparent 4px,transparent 12px); }
+    .step { display:flex; flex-direction:column; align-items:center; text-align:center; padding:32px 24px; }
+    .step-num { width:72px; height:72px; background:rgba(37,99,235,.15); border:2px solid rgba(37,99,235,.4); border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Sora',sans-serif; font-size:24px; font-weight:700; color:var(--brand-light); margin-bottom:28px; position:relative; z-index:1; }
+    .step h3 { font-family:'Sora',sans-serif; font-size:18px; font-weight:600; color:white; margin-bottom:12px; }
+    .step p { font-size:14.5px; color:rgba(255,255,255,.5); line-height:1.7; }
+
+    /* ═══ AUDIO PLAYER ═══ */
+    .audio-section { padding:100px 5%; background:linear-gradient(135deg,#EFF6FF 0%,#F0FFF4 100%); }
+    .audio-inner { max-width:780px; margin:0 auto; text-align:center; }
+    .audio-inner .section-sub { margin:0 auto 48px; }
+    .audio-inner .eyebrow { justify-content:center; }
+    .audio-player { background:white; border:1px solid var(--border); border-radius:24px; padding:40px; box-shadow:0 8px 40px rgba(15,23,42,.06); }
+    .audio-scenario-label { font-size:12px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); margin-bottom:8px; }
+    .audio-scenario-title { font-family:'Sora',sans-serif; font-size:20px; font-weight:600; color:var(--dark); margin-bottom:24px; }
+    .audio-eq { display:flex; align-items:flex-end; justify-content:center; gap:3px; height:40px; margin-bottom:24px; }
+    .eq-bar { width:4px; background:var(--brand); border-radius:2px; animation:eqBar .6s ease-in-out infinite; opacity:.6; }
+    .eq-bar.paused { animation-play-state:paused !important; height:4px !important; }
+    .eq-bar:nth-child(1){animation-delay:0s}.eq-bar:nth-child(2){animation-delay:.1s}.eq-bar:nth-child(3){animation-delay:.05s}.eq-bar:nth-child(4){animation-delay:.15s}.eq-bar:nth-child(5){animation-delay:.08s}
+    .eq-bar:nth-child(6){animation-delay:.12s}.eq-bar:nth-child(7){animation-delay:.03s}.eq-bar:nth-child(8){animation-delay:.18s}.eq-bar:nth-child(9){animation-delay:.07s}.eq-bar:nth-child(10){animation-delay:.13s}
+    .eq-bar:nth-child(11){animation-delay:.02s}.eq-bar:nth-child(12){animation-delay:.16s}.eq-bar:nth-child(13){animation-delay:.09s}.eq-bar:nth-child(14){animation-delay:.04s}.eq-bar:nth-child(15){animation-delay:.14s}
+    .audio-controls { display:flex; align-items:center; justify-content:center; gap:20px; margin-bottom:20px; }
+    .play-btn { width:56px; height:56px; border-radius:50%; background:var(--brand); border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all .2s; box-shadow:0 4px 16px rgba(37,99,235,.3); }
+    .play-btn:hover { background:var(--brand-dark); transform:scale(1.05); }
+    .play-btn svg { width:22px; height:22px; fill:white; stroke:none; }
+    .audio-time { font-size:13px; color:var(--muted); font-weight:500; font-variant-numeric:tabular-nums; min-width:40px; }
+    .audio-progress { width:100%; height:6px; background:var(--border); border-radius:6px; cursor:pointer; margin-bottom:28px; overflow:hidden; }
+    .audio-progress-fill { height:100%; background:var(--brand); border-radius:6px; width:0%; transition:width .1s linear; }
+    .audio-transcript-preview { font-size:14px; color:var(--mid); line-height:1.7; font-style:italic; max-width:520px; margin:0 auto; }
+    .audio-transcript-preview strong { color:var(--brand); font-style:normal; }
+
+    /* ═══ DEMO ═══ */
+    .demo-section { padding:100px 5%; }
+    .demo-inner { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+    .demo-phone-display { font-size:48px; font-weight:700; color:var(--dark); letter-spacing:-1.5px; font-family:'Sora',sans-serif; margin:20px 0; line-height:1.1; }
+    .demo-phone-display a { color:var(--brand); text-decoration:none; }
+    .demo-tag { display:inline-flex; align-items:center; gap:8px; background:rgba(16,185,129,.1); border:1px solid rgba(16,185,129,.25); color:#059669; padding:8px 16px; border-radius:100px; font-size:13px; font-weight:600; }
+    .demo-tag::before { content:''; width:7px; height:7px; background:var(--green); border-radius:50%; animation:pulse 2s infinite; }
+    .demo-desc { font-size:16px; color:var(--mid); line-height:1.7; margin-bottom:16px; }
+    .demo-note { font-size:13px; color:var(--muted); line-height:1.6; margin-bottom:32px; padding:12px 16px; background:var(--light); border-radius:10px; border:1px solid var(--border); }
+    .demo-scenarios { display:flex; flex-direction:column; gap:10px; }
+    .demo-scenario { display:flex; align-items:center; gap:14px; background:var(--light); border:1px solid var(--border); border-radius:12px; padding:14px 18px; font-size:14px; color:var(--mid); cursor:pointer; transition:all .2s; }
+    .demo-scenario:hover { border-color:var(--brand); color:var(--brand); background:var(--brand-bg); }
+    .demo-scenario svg { width:20px; height:20px; stroke:var(--brand); fill:none; stroke-width:1.5; flex-shrink:0; opacity:.6; }
+    .call-transcript { background:white; border-radius:24px; padding:32px; box-shadow:0 8px 40px rgba(15,23,42,.08); border:1px solid var(--border); }
+    .transcript-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; padding-bottom:16px; border-bottom:1px solid var(--border); }
+    .transcript-title { font-size:14px; font-weight:600; color:var(--dark); }
+    .live-tag { display:flex; align-items:center; gap:6px; font-size:12px; color:var(--green); font-weight:600; }
+    .live-tag::before { content:''; width:6px; height:6px; background:var(--green); border-radius:50%; animation:pulse 1.5s infinite; }
+    .transcript-line { margin-bottom:14px; display:flex; gap:10px; }
+    .t-who { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.8px; min-width:56px; padding-top:3px; }
+    .t-who.caller { color:var(--muted); } .t-who.chloe { color:var(--brand); }
+    .t-bubble { font-size:13.5px; line-height:1.65; color:var(--mid); background:var(--light); padding:10px 14px; border-radius:10px; flex:1; }
+    .t-bubble.chloe-bubble { background:var(--brand-bg); color:var(--dark); }
+
+    /* ═══ FEATURES ═══ */
+    .features-section { padding:100px 5%; background:var(--light); }
+    .features-header { max-width:1200px; margin:0 auto 64px; }
+    .features-grid { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+    .features-grid .card-base { background:white; }
+
+    /* ═══ COMPARISON ═══ */
+    .compare-section { padding:100px 5%; }
+    .compare-header { max-width:1200px; margin:0 auto 60px; text-align:center; }
+    .compare-header .eyebrow { justify-content:center; }
+    .compare-header .section-sub { margin:0 auto; max-width:520px; }
+    .compare-table { max-width:900px; margin:0 auto; border-radius:20px; overflow:hidden; border:1px solid var(--border); background:white; }
+    .compare-row { display:grid; grid-template-columns:1.8fr 1fr 1fr 1fr; align-items:center; }
+    .compare-row.head { background:var(--dark); }
+    .compare-row.head .compare-cell { color:rgba(255,255,255,.5); font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; padding:18px 24px; }
+    .compare-row.head .compare-cell.highlight { color:white; background:rgba(37,99,235,.3); border-radius:12px 12px 0 0; }
+    .compare-row:not(.head) { border-bottom:1px solid var(--border); }
+    .compare-row:last-child { border-bottom:none; }
+    .compare-cell { padding:16px 24px; font-size:14px; color:var(--mid); text-align:center; }
+    .compare-cell:first-child { text-align:left; font-weight:500; color:var(--dark); }
+    .compare-cell.highlight { background:rgba(37,99,235,.03); }
+    .compare-check { color:var(--green); font-weight:700; font-size:16px; }
+    .compare-x { color:var(--red); font-weight:700; font-size:16px; }
+    .compare-meh { color:var(--muted); font-size:13px; }
+
+    /* ═══ PRICING ═══ */
+    .pricing-section { padding:100px 5%; background:var(--light); }
+    .pricing-header { max-width:1200px; margin:0 auto 24px; text-align:center; }
+    .pricing-header .eyebrow { justify-content:center; }
+    .pricing-header .section-sub { max-width:520px; margin:0 auto; }
+    .pricing-toggle { display:flex; align-items:center; justify-content:center; gap:14px; margin:32px auto 60px; }
+    .pricing-toggle-label { font-size:14px; font-weight:500; color:var(--muted); cursor:pointer; transition:color .2s; }
+    .pricing-toggle-label.active { color:var(--dark); font-weight:600; }
+    .pricing-toggle-switch { width:52px; height:28px; background:var(--brand); border-radius:100px; position:relative; cursor:pointer; transition:background .3s; flex-shrink:0; }
+    .pricing-toggle-switch::after { content:''; position:absolute; width:22px; height:22px; background:white; border-radius:50%; top:3px; left:3px; transition:transform .3s; box-shadow:0 1px 4px rgba(0,0,0,.2); }
+    .pricing-toggle-switch.monthly::after { transform:translateX(24px); }
+    .pricing-save-tag { font-size:12px; font-weight:700; color:var(--green); background:rgba(16,185,129,.1); padding:4px 10px; border-radius:100px; }
+    .pricing-grid { max-width:860px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+    .pricing-card { background:white; border:1.5px solid var(--border); border-radius:24px; padding:40px 36px; transition:all .25s; }
+    .pricing-card.featured { border-color:var(--brand); box-shadow:0 0 0 4px rgba(37,99,235,.08),0 20px 60px rgba(37,99,235,.12); position:relative; }
+    .featured-tag { position:absolute; top:-14px; left:50%; transform:translateX(-50%); background:var(--brand); color:white; font-size:12px; font-weight:700; padding:4px 18px; border-radius:100px; white-space:nowrap; }
+    .plan-name { font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:2px; color:var(--muted); margin-bottom:8px; }
+    .plan-price { font-family:'Sora',sans-serif; font-size:52px; font-weight:700; color:var(--dark); letter-spacing:-2px; line-height:1; margin-bottom:4px; }
+    .plan-price span { font-size:18px; letter-spacing:0; color:var(--muted); font-family:'DM Sans',sans-serif; font-weight:400; }
+    .plan-currency { font-size:13px; color:var(--muted); margin-bottom:4px; }
+    .plan-desc { font-size:14px; color:var(--muted); margin-bottom:6px; line-height:1.5; }
+    .plan-billing { font-size:13px; color:var(--muted); margin-bottom:6px; }
+    .plan-overage { font-size:13px; color:var(--muted); margin-bottom:28px; }
+    .plan-overage strong { color:var(--mid); }
+    .plan-features { list-style:none; margin-bottom:32px; display:flex; flex-direction:column; gap:12px; }
+    .plan-features li { display:flex; align-items:flex-start; gap:10px; font-size:14px; color:var(--mid); line-height:1.4; }
+    .plan-features li::before { content:'✓'; color:var(--green); font-weight:700; font-size:13px; flex-shrink:0; margin-top:1px; }
+    .plan-cta { width:100%; padding:14px; border-radius:12px; font-family:'DM Sans',sans-serif; font-size:15px; font-weight:600; border:none; cursor:pointer; transition:all .2s; text-align:center; text-decoration:none; display:block; }
+    .plan-cta.primary { background:var(--brand); color:white; box-shadow:0 4px 16px rgba(37,99,235,.28); }
+    .plan-cta.primary:hover { background:var(--brand-dark); transform:translateY(-1px); }
+    .plan-cta.secondary { background:var(--light); color:var(--dark); border:1.5px solid var(--border); }
+    .plan-cta.secondary:hover { border-color:var(--brand); color:var(--brand); }
+    .pricing-notes { max-width:1200px; margin:32px auto 0; display:flex; flex-direction:column; gap:6px; }
+    .pricing-notes p { font-size:13px; color:var(--muted); line-height:1.5; }
+    .pricing-notes p strong { color:var(--mid); }
+    .pricing-notes a { color:var(--brand); text-decoration:none; }
+
+    /* ═══ TESTIMONIALS ═══ */
+    .testimonials-section { padding:100px 5%; }
+    .testimonials-header { max-width:1200px; margin:0 auto 60px; }
+    .testimonials-grid { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+    .testimonial-card { background:white; border:1px solid var(--border); border-radius:20px; padding:36px 32px; transition:transform .2s; }
+    .testimonial-card:hover { transform:translateY(-4px); }
+    .stars { display:flex; gap:3px; margin-bottom:18px; }
+    .stars span { color:var(--gold); font-size:16px; }
+    .testimonial-text { font-size:15px; color:var(--mid); line-height:1.75; font-style:italic; margin-bottom:24px; }
+    .testimonial-author { display:flex; align-items:center; gap:12px; }
+    .author-av { width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:700; color:white; flex-shrink:0; }
+    .author-name { font-size:14px; font-weight:600; color:var(--dark); }
+    .author-role { font-size:12px; color:var(--muted); }
+
+    /* ═══ ROI ═══ */
+    .roi-section { padding:100px 5%; background:var(--dark); }
+    .roi-inner { max-width:780px; margin:0 auto; text-align:center; }
+    .roi-section .eyebrow { color:#60A5FA; justify-content:center; } .roi-section .eyebrow::before { background:#60A5FA; }
+    .roi-section .section-title { color:white; }
+    .roi-section .section-sub { color:rgba(255,255,255,.5); margin:0 auto 48px; }
+    .roi-card { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); border-radius:24px; padding:48px; }
+    .roi-inputs { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-bottom:36px; }
+    .roi-input-group label { display:block; font-size:12px; font-weight:600; color:rgba(255,255,255,.5); text-transform:uppercase; letter-spacing:1.5px; margin-bottom:10px; }
+    .roi-input-group input { width:100%; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15); border-radius:10px; padding:14px 16px; color:white; font-family:'Sora',sans-serif; font-size:22px; font-weight:600; outline:none; }
+    .roi-input-group input:focus { border-color:var(--brand-light); }
+    .roi-result { background:linear-gradient(135deg,rgba(37,99,235,.2),rgba(37,99,235,.1)); border:1px solid rgba(37,99,235,.3); border-radius:16px; padding:28px; }
+    .roi-result-label { font-size:13px; color:rgba(255,255,255,.5); text-transform:uppercase; letter-spacing:1px; margin-bottom:8px; }
+    .roi-result-number { font-family:'Sora',sans-serif; font-size:52px; font-weight:700; color:white; letter-spacing:-2px; }
+    .roi-result-number span { color:var(--brand-light); }
+    .roi-result-sub { font-size:14px; color:rgba(255,255,255,.45); margin-top:6px; }
+
+    /* ═══ FAQ ═══ */
+    .faq-section { padding:100px 5%; }
+    .faq-inner { max-width:760px; margin:0 auto; }
+    .faq-header { margin-bottom:48px; }
+    .faq-item { border-bottom:1px solid var(--border); }
+    .faq-q { width:100%; background:none; border:none; padding:24px 0; display:flex; align-items:center; justify-content:space-between; cursor:pointer; font-family:'DM Sans',sans-serif; font-size:16px; font-weight:600; color:var(--dark); text-align:left; gap:16px; }
+    .faq-q:hover { color:var(--brand); }
+    .faq-chevron { width:28px; height:28px; border-radius:50%; background:var(--light); display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:all .25s; }
+    .faq-chevron svg { width:13px; height:13px; stroke:var(--muted); fill:none; stroke-width:2; }
+    .faq-item.open .faq-chevron { background:var(--brand-bg); transform:rotate(180deg); }
+    .faq-item.open .faq-chevron svg { stroke:var(--brand); }
+    .faq-a { max-height:0; overflow:hidden; transition:max-height .3s ease,padding .3s; font-size:15px; color:var(--mid); line-height:1.75; }
+    .faq-item.open .faq-a { max-height:400px; padding-bottom:22px; }
+
+    /* ═══ FOOTER CTA ═══ */
+    .footer-cta { padding:100px 5%; background:linear-gradient(135deg,var(--brand) 0%,var(--brand-dark) 100%); text-align:center; position:relative; overflow:hidden; }
+    .footer-cta::before { content:''; position:absolute; top:-100px; left:-100px; width:400px; height:400px; background:radial-gradient(circle,rgba(255,255,255,.1) 0%,transparent 70%); border-radius:50%; }
+    .footer-cta h2 { font-family:'Sora',sans-serif; font-size:52px; font-weight:700; color:white; letter-spacing:-1.5px; margin-bottom:12px; position:relative; }
+    .footer-cta p { font-size:17px; color:rgba(255,255,255,.7); margin-bottom:16px; position:relative; }
+    .demo-number { font-family:'Sora',sans-serif; font-size:28px; font-weight:700; margin-bottom:40px; position:relative; }
+    .demo-number a { color:white; text-decoration:none; }
+    .footer-cta-btns { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; position:relative; }
+    .btn-white { background:white; color:var(--brand); padding:16px 32px; border-radius:12px; font-family:'DM Sans',sans-serif; font-size:15px; font-weight:700; border:none; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:8px; transition:all .2s; box-shadow:0 4px 20px rgba(0,0,0,.2); }
+    .btn-white:hover { transform:translateY(-2px); box-shadow:0 8px 30px rgba(0,0,0,.25); }
+    .btn-white-outline { background:transparent; color:white; padding:16px 28px; border-radius:12px; font-family:'DM Sans',sans-serif; font-size:15px; font-weight:600; border:2px solid rgba(255,255,255,.4); cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:8px; transition:all .2s; }
+    .btn-white-outline:hover { border-color:white; background:rgba(255,255,255,.1); }
+
+    /* ═══ FOOTER ═══ */
+    footer { background:var(--dark); padding:60px 5% 40px; }
+    .footer-inner { max-width:1200px; margin:0 auto; }
+    .footer-top { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:48px; flex-wrap:wrap; gap:40px; }
+    .footer-brand .logo { color:white; } .footer-brand .logo span { color:#60A5FA; }
+    .footer-tagline { font-size:13px; color:rgba(255,255,255,.35); margin-top:10px; line-height:1.5; }
+    .footer-links { display:flex; gap:60px; }
+    .footer-col h4 { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:1.5px; color:rgba(255,255,255,.35); margin-bottom:20px; }
+    .footer-col ul { list-style:none; display:flex; flex-direction:column; gap:12px; }
+    .footer-col ul a { font-size:14px; color:rgba(255,255,255,.55); text-decoration:none; transition:color .2s; }
+    .footer-col ul a:hover { color:white; }
+    .footer-bottom { border-top:1px solid rgba(255,255,255,.08); padding-top:28px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+    .footer-bottom p { font-size:13px; color:rgba(255,255,255,.3); }
+    .footer-bottom a { color:rgba(255,255,255,.3); text-decoration:none; }
+    .footer-bottom a:hover { color:rgba(255,255,255,.6); }
+
+    /* ═══ ENTERPRISE CARD ═══ */
+    .pricing-grid-3 { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr 1fr; gap:24px; }
+    .pricing-card.enterprise { background:linear-gradient(135deg,#0F172A 0%,#1E293B 100%); border-color:rgba(255,255,255,.1); color:white; }
+    .pricing-card.enterprise .plan-name { color:rgba(255,255,255,.5); }
+    .pricing-card.enterprise .plan-price { color:white; }
+    .pricing-card.enterprise .plan-desc,.pricing-card.enterprise .plan-overage,.pricing-card.enterprise .plan-currency { color:rgba(255,255,255,.5); }
+    .pricing-card.enterprise .plan-overage strong { color:rgba(255,255,255,.7); }
+    .pricing-card.enterprise .plan-features li { color:rgba(255,255,255,.65); }
+    .pricing-card.enterprise .plan-features li::before { color:#60A5FA; }
+    .enterprise-label { font-family:'Sora',sans-serif; font-size:52px; font-weight:700; color:white; letter-spacing:-2px; line-height:1; margin-bottom:4px; }
+    .enterprise-sub { font-size:14px; color:rgba(255,255,255,.45); margin-bottom:28px; line-height:1.5; }
+    .plan-cta.enterprise-cta { background:white; color:var(--dark); font-weight:700; }
+    .plan-cta.enterprise-cta:hover { background:#F0F7FF; transform:translateY(-1px); box-shadow:0 4px 16px rgba(255,255,255,.15); }
+
+    /* ═══ MODAL ═══ */
+    /* Contact Sales modal CSS removed — replaced with mailto link */
+
+    /* ═══ RESPONSIVE ═══ */
+    @media (max-width:900px) {
+      .hero-inner { grid-template-columns:1fr; }
+      .hero-visual,.hero-notification { display:none; }
+      .hero h1 { font-size:40px; letter-spacing:-1.5px; }
+      .problem-grid,.steps,.features-grid,.testimonials-grid { grid-template-columns:1fr; }
+      .pricing-grid,.pricing-grid-3 { grid-template-columns:1fr; max-width:440px; }
+      .demo-inner { grid-template-columns:1fr; }
+      .demo-phone-display { font-size:32px; }
+      .roi-inputs { grid-template-columns:1fr; }
+      .footer-links { flex-direction:column; gap:32px; }
+      .nav-links { display:none; }
+      .hamburger { display:flex; }
+      .section-title { font-size:34px; }
+      .footer-cta h2 { font-size:36px; }
+      .roi-result-number { font-size:38px; }
+      .proof-strip { gap:20px; }
+      .steps::before { display:none; }
+      .compare-row { grid-template-columns:1.4fr 1fr 1fr 1fr; }
+      .compare-cell { padding:12px 14px; font-size:13px; }
+      /* modal responsive CSS removed */
+    }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; } }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="https://callchloe.ai" class="logo">call<span>chloe</span>.ai</a>
+  <ul class="nav-links">
+    <li><a href="#how">Comment ça marche</a></li>
+    <li><a href="#demo">Démo en direct</a></li>
+    <li><a href="#features">Fonctionnalités</a></li>
+    <li><a href="#pricing">Tarifs</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="/callchloe.html" style="font-size:13px;font-weight:600;color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:6px;transition:color 0.2s" onmouseover="this.style.color='var(--dark)'" onmouseout="this.style.color='var(--muted)'">EN</a><span style="color:var(--border);font-size:13px">|</span><span style="font-size:13px;font-weight:600;color:var(--dark);padding:6px 10px;border-radius:6px">FR</span>
+    <a href="https://app.callchloe.ai/login" class="btn-ghost">Connexion</a>
+    <a href="https://app.callchloe.ai/signup" class="btn-nav">Essayer Chloé gratuitement →</a>
+    <div class="hamburger" onclick="toggleMobileMenu()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#how" onclick="toggleMobileMenu()">Comment ça marche</a>
+  <a href="#demo" onclick="toggleMobileMenu()">Démo en direct</a>
+  <a href="#features" onclick="toggleMobileMenu()">Fonctionnalités</a>
+  <a href="#pricing" onclick="toggleMobileMenu()">Tarifs</a>
+  <a href="#faq" onclick="toggleMobileMenu()">FAQ</a>
+  <a href="https://app.callchloe.ai/signup" class="btn-nav" onclick="toggleMobileMenu()">Essayer Chloé gratuitement →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-blob-1"></div>
+  <div class="hero-blob-2"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge"><span class="badge-dot"></span> Choisi par des courtiers au Canada et aux États-Unis</div>
+      <h1>Vous êtes en visite.<br><em>Quelqu'un vient<br>d'appeler.</em></h1>
+      <p class="hero-sub">Chloé répond instantanément, qualifie le prospect, réserve le rendez-vous et vous envoie un résumé complet — pendant que vous vous concentrez sur votre client. Chaque appel capturé. Chaque transaction protégée.</p>
+      <div class="hero-actions">
+        <a href="https://app.callchloe.ai/signup" class="btn-primary">Essayer Chloé gratuitement →</a>
+        <a href="tel:+18885145399" class="btn-outline"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg> Écouter Chloé répondre</a>
+      </div>
+      <div class="hero-trust">
+        <div class="avatars"><span class="av">MR</span><span class="av">SL</span><span class="av">JT</span><span class="av">KP</span></div>
+        <div class="trust-text"><strong>Choisi par des courtiers immobiliers</strong>au Canada et aux É.-U.</div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="phone"><div class="phone-screen">
+        <div class="phone-status"><span class="phone-time">9:41 AM</span><div class="phone-icons"><span>●●●</span> <span>WiFi</span> <span>100%</span></div></div>
+        <div class="phone-notch"></div>
+        <div class="incoming-call">
+          <div class="caller-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+          <div class="caller-name">Appelant inconnu</div>
+          <div class="caller-sub">Appel entrant · Transféré à Chloé</div>
+          <div class="chloe-response">
+            <div class="chloe-label">Chloé — En ligne</div>
+            <div class="chloe-text">"Bonjour, merci d'avoir appelé ! Désolée, Sarah ne peut pas prendre votre appel pour le moment, mais je suis Chloé, son assistante. Souhaitez-vous planifier une visite ou obtenir des informations ?"</div>
+            <div class="waveform"><div class="wave-bar" style="height:8px"></div><div class="wave-bar" style="height:14px"></div><div class="wave-bar" style="height:20px"></div><div class="wave-bar" style="height:16px"></div><div class="wave-bar" style="height:20px"></div><div class="wave-bar" style="height:12px"></div><div class="wave-bar" style="height:6px"></div></div>
+          </div>
+          <div class="call-actions-phone">
+            <div class="call-btn mute"><svg viewBox="0 0 24 24"><line x1="1" y1="1" x2="23" y2="23"/><path d="M9 9v3a3 3 0 005.12 2.12M15 9.34V4a3 3 0 00-5.94-.6"/><path d="M17 16.95A7 7 0 015 12v-2m14 0v2c0 .76-.12 1.49-.35 2.17"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></div>
+            <div class="call-btn end"><svg viewBox="0 0 24 24"><path d="M10.68 13.31a16 16 0 003.41 2.6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07"/><line x1="23" y1="1" x2="1" y2="23"/></svg></div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+  <div class="hero-notification">
+    <div class="notif-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+    <div class="notif-text"><strong>Nouveau prospect capturé — 🔥 Chaud</strong>Marcus R. veut réserver une visite au 42, av. Maple. Résumé d'appel envoyé.</div>
+  </div>
+</section>
+
+<!-- PROOF -->
+<div class="proof-strip">
+  <div class="proof-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> <strong>24h/7j</strong>&nbsp;Disponible</div>
+  <div class="proof-item"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> En ligne en <strong>moins de 24h</strong></div>
+  <div class="proof-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg> Courtiers au Canada et aux É.-U.</div>
+  <div class="proof-item"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg> Anglais et <strong>français</strong></div>
+  <div class="proof-item"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg> Sans engagement, <strong>résiliez quand vous voulez</strong></div>
+</div>
+
+<!-- PROBLEM -->
+<section class="section">
+  <div class="section-inner">
+    <div class="eyebrow reveal">Le problème</div>
+    <h2 class="section-title reveal">Chaque appel manqué est<br>une commission perdue.</h2>
+    <p class="section-sub reveal">Chaque appel sans réponse, c'est une transaction potentielle qui vous échappe. Et ça arrive plus souvent que vous ne le pensez.</p>
+    <div class="problem-grid">
+      <div class="card-base reveal"><div class="card-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91"/><line x1="23" y1="1" x2="1" y2="23"/></svg></div><h3>Vous êtes en visite — ils appellent quelqu'un d'autre</h3><p>Les acheteurs motivés ne laissent pas de message. Ils appellent le prochain courtier sur la liste. Le temps que vous consultiez votre téléphone, la transaction est perdue.</p></div>
+      <div class="card-base reveal"><div class="card-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><h3>Vos meilleurs prospects appellent quand vous êtes indisponible</h3><p>Un acheteur voit votre inscription à 21h un mardi. Il appelle. Vous êtes indisponible. Il passe à autre chose. C'était une commission de 12 000$ que vous ne saurez jamais avoir perdue.</p></div>
+      <div class="card-base reveal"><div class="card-icon"><svg viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></div><h3>Aucun système = aucun suivi</h3><p>Même quand vous répondez, vous oubliez des noms, perdez des numéros, manquez la fenêtre de suivi. Chloé capture tout — automatiquement.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how">
+  <div class="section-inner">
+    <div class="eyebrow reveal">Comment ça marche</div>
+    <h2 class="section-title reveal">De l'appel au rendez-vous confirmé<br>— automatiquement.</h2>
+    <p class="section-sub reveal">Aucune configuration technique. Aucun département TI. Transférez simplement vos appels et Chloé s'occupe du reste.</p>
+    <div class="steps">
+      <div class="step reveal"><div class="step-num">1</div><h3>Inscrivez-vous &amp; nommez votre secrétaire</h3><p>Choisissez votre forfait, nommez votre secrétaire IA, choisissez sa voix et sa langue. Configuration en moins de 24 heures. Carte de crédit requise pour démarrer votre essai gratuit.</p></div>
+      <div class="step reveal"><div class="step-num">2</div><h3>Transférez vos appels</h3><p>Un simple réglage sur votre téléphone. Quand vous ne pouvez pas répondre, les appels vont directement à votre secrétaire. Aucun nouveau numéro requis.</p></div>
+      <div class="step reveal"><div class="step-num">3</div><h3>Recevez prospects, rendez-vous &amp; résumés — instantanément</h3><p>Chaque appel se termine avec un profil complet du prospect dans votre tableau de bord — nom, numéro, intention, température et un rendez-vous confirmé s'ils en voulaient un.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- AUDIO PLAYER (NEW) -->
+<section class="audio-section" id="listen">
+  <div class="audio-inner">
+    <div class="eyebrow reveal">Écouter Chloé</div>
+    <h2 class="section-title reveal">Écoutez un vrai<br>appel.</h2>
+    <p class="section-sub reveal">C'est exactement ce que vos clients entendront quand ils vous appelleront et que Chloé répondra.</p>
+    <div class="audio-player reveal">
+      <div class="audio-scenario-label">Exemple d'appel — Acheteur qui réserve une visite</div>
+      <div class="audio-scenario-title">"Je voudrais réserver une visite"</div>
+      <div class="audio-eq" id="audio-eq"></div>
+      <div class="audio-controls">
+        <span class="audio-time" id="audio-current">0:00</span>
+        <button class="play-btn" id="play-btn" onclick="toggleAudio()">
+          <svg id="play-icon" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+          <svg id="pause-icon" viewBox="0 0 24 24" style="display:none"><rect x="6" y="4" width="4" height="16" fill="white"/><rect x="14" y="4" width="4" height="16" fill="white"/></svg>
+        </button>
+        <span class="audio-time" id="audio-duration">1:47</span>
+      </div>
+      <div class="audio-progress" onclick="seekAudio(event)"><div class="audio-progress-fill" id="audio-fill"></div></div>
+      <div class="audio-transcript-preview"><strong>Chloé:</strong> "Bonjour, merci d'avoir appelé ! Désolée, Sarah ne peut pas prendre votre appel pour le moment, mais je suis Chloé, son assistante. Souhaitez-vous planifier une visite ou obtenir des informations ?"</div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section class="demo-section" id="demo">
+  <div class="demo-inner">
+    <div>
+      <div class="eyebrow reveal">Démo en direct</div>
+      <h2 class="section-title reveal">Ne nous croyez pas sur parole<br>— appelez-la maintenant.</h2>
+      <div class="demo-tag">En ligne maintenant · Disponible 24h/7j</div>
+      <div class="demo-phone-display"><a href="tel:+18885145399">+1(888) 514-5399</a></div>
+      <p class="demo-desc">Appelez le numéro ci-dessus et vivez exactement ce que vos clients entendront. Essayez de demander une visite ou dites que vous pensez vendre.</p>
+      <div class="demo-note">📋 Les appels démo sont limités à 2 minutes. Donnez votre courriel pendant l'appel pour recevoir un enregistrement complet et un exemple de résumé de prospect.</div>
+      <div class="demo-scenarios">
+        <div class="demo-scenario"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> "Je voudrais réserver une visite"</div>
+        <div class="demo-scenario"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg> "Je pense vendre ma maison"</div>
+        <div class="demo-scenario"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> "Je dois reporter mon rendez-vous"</div>
+        <div class="demo-scenario"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg> "Pouvez-vous demander à quelqu'un de me rappeler ?"</div>
+      </div>
+    </div>
+    <div class="call-transcript reveal">
+      <div class="transcript-header"><div class="transcript-title">Exemple d'appel — Acheteur qui réserve une visite</div><div class="live-tag">Enregistrement</div></div>
+      <div class="transcript-line"><div class="t-who caller">Appelant</div><div class="t-bubble">"Bonjour, j'ai vu une inscription sur Realtor.ca et j'aimerais planifier une visite."</div></div>
+      <div class="transcript-line"><div class="t-who chloe">Chloé</div><div class="t-bubble chloe-bubble">"Parfait, je serais ravie de vous aider ! Puis-je commencer par votre nom complet ?"</div></div>
+      <div class="transcript-line"><div class="t-who caller">Appelant</div><div class="t-bubble">"Marcus Richardson."</div></div>
+      <div class="transcript-line"><div class="t-who chloe">Chloé</div><div class="t-bubble chloe-bubble">"Parfait, Marcus ! Et le meilleur numéro pour vous joindre ?"</div></div>
+      <div class="transcript-line"><div class="t-who chloe">Chloé</div><div class="t-bubble chloe-bubble">"Vous êtes inscrit ! J'ai réservé votre visite. Sarah vous appellera personnellement pour confirmer. Vous recevrez une confirmation par texto sous peu. Bonne journée !"</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES (9 cards) -->
+<section class="features-section" id="features">
+  <div class="features-header"><div class="eyebrow reveal">Fonctionnalités</div><h2 class="section-title reveal">Votre secrétaire IA.<br>Votre machine à prospects.</h2></div>
+  <div class="features-grid">
+    <div class="card-base reveal"><div class="card-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg></div><h3>Répond à chaque appel, 24h/7j</h3><p>Votre secrétaire est toujours disponible, même quand vous êtes en visite, en train de dormir ou en vacances. Aucun appel sans réponse.</p></div>
+    <div class="card-base reveal"><div class="card-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><h3>Réserve automatiquement les rendez-vous</h3><p>Se connecte directement à votre Google Calendar et réserve des visites pendant l'appel. Le prospect raccroche avec un rendez-vous confirmé.</p></div>
+    <div class="card-base reveal"><div class="card-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><h3>Résumés d'appels instantanés</h3><p>Après chaque appel, vous recevez le nom de l'appelant, son numéro, la raison de son appel, la température du prospect et la prochaine action — le tout sauvegardé automatiquement dans votre tableau de bord.</p></div>
+    <div class="card-base reveal"><div class="card-icon"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" fill="none"/></svg></div><h3>Alertes prospects chauds</h3><p>Quand un acheteur à forte intention appelle, vous recevez une alerte SMS instantanément — pendant qu'il est encore chaud et prêt à discuter.</p></div>
+    <div class="card-base reveal"><div class="card-icon"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></div><h3>Votre nom, votre marque</h3><p>Nommez votre secrétaire comme vous voulez. Les appelants entendent votre marque, pas la nôtre. Une secrétaire par courtier — entièrement personnalisée.</p></div>
+    <div class="card-base reveal"><div class="card-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div><h3>Bilingue AN + FR</h3><p>Votre secrétaire passe automatiquement au français si l'appelant parle français. Essentiel pour les courtiers au Québec.</p><span class="card-badge">Pro</span></div>
+    <div class="card-base reveal"><div class="card-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div><h3>Campagnes SMS &amp; courriel</h3><p>Envoyez des campagnes SMS ou courriel en masse à vos listes de contacts. Utilisez des variables intelligentes pour personnaliser chaque message. Suivez la livraison et les résultats.</p><span class="card-badge">Standard+</span></div>
+    <div class="card-base reveal"><div class="card-icon"><svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></div><h3>Enregistrement &amp; réécoute des appels</h3><p>Chaque appel est enregistré. Réécoutez, évaluez comment votre secrétaire a géré l'appel et partagez les enregistrements avec votre équipe.</p></div>
+    <div class="card-base reveal"><div class="card-icon"><svg viewBox="0 0 24 24"><path d="M21.21 15.89A10 10 0 118 2.83"/><path d="M22 12A10 10 0 0012 2v10z"/></svg></div><h3>Tableau de bord &amp; analytiques complets</h3><p>Suivez le volume d'appels, le mix de température des prospects, les taux de réservation, les minutes utilisées et exportez tout en CSV.</p></div>
+    <div class="card-base reveal"><div class="card-icon"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg></div><h3>Intelligence IA de prospects</h3><p>Notation automatique des prospects, analyse du sentiment des appelants, recommandations intelligentes de moments de suivi et analytiques du pipeline pour vous aider à conclure plus de transactions.</p><span class="card-badge">Pro seulement</span></div>
+  </div>
+</section>
+
+<!-- COMPARISON TABLE (NEW) -->
+<section class="compare-section" id="compare">
+  <div class="compare-header">
+    <div class="eyebrow reveal">Pourquoi Chloé ?</div>
+    <h2 class="section-title reveal">Chloé vs les<br>alternatives.</h2>
+    <p class="section-sub reveal">Voyez comment une secrétaire IA se compare à l'embauche d'une personne ou à la messagerie vocale.</p>
+  </div>
+  <div class="compare-table reveal">
+    <div class="compare-row head">
+      <div class="compare-cell"></div>
+      <div class="compare-cell highlight">Chloé AI</div>
+      <div class="compare-cell">Secrétaire humaine</div>
+      <div class="compare-cell">Messagerie vocale</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell">Disponible 24h/7j</div>
+      <div class="compare-cell highlight"><span class="compare-check">✓</span></div>
+      <div class="compare-cell"><span class="compare-x">✗</span></div>
+      <div class="compare-cell"><span class="compare-check">✓</span></div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell">Répond en temps réel</div>
+      <div class="compare-cell highlight"><span class="compare-check">✓</span></div>
+      <div class="compare-cell"><span class="compare-check">✓</span></div>
+      <div class="compare-cell"><span class="compare-x">✗</span></div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell">Réserve des rendez-vous en direct</div>
+      <div class="compare-cell highlight"><span class="compare-check">✓</span></div>
+      <div class="compare-cell"><span class="compare-check">✓</span></div>
+      <div class="compare-cell"><span class="compare-x">✗</span></div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell">Qualifie les prospects</div>
+      <div class="compare-cell highlight"><span class="compare-check">✓</span></div>
+      <div class="compare-cell"><span class="compare-meh">Parfois</span></div>
+      <div class="compare-cell"><span class="compare-x">✗</span></div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell">Bilingue (AN + FR)</div>
+      <div class="compare-cell highlight"><span class="compare-check">✓</span></div>
+      <div class="compare-cell"><span class="compare-meh">Rare</span></div>
+      <div class="compare-cell"><span class="compare-x">✗</span></div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell">Résumés instantanés des prospects</div>
+      <div class="compare-cell highlight"><span class="compare-check">✓</span></div>
+      <div class="compare-cell"><span class="compare-meh">Manuelle</span></div>
+      <div class="compare-cell"><span class="compare-x">✗</span></div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell">Ne tombe jamais malade</div>
+      <div class="compare-cell highlight"><span class="compare-check">✓</span></div>
+      <div class="compare-cell"><span class="compare-x">✗</span></div>
+      <div class="compare-cell"><span class="compare-check">✓</span></div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell">Temps de configuration</div>
+      <div class="compare-cell highlight" style="color:var(--green);font-weight:600">&lt; 24h</div>
+      <div class="compare-cell"><span class="compare-meh">Semaines</span></div>
+      <div class="compare-cell"><span class="compare-meh">Déjà activé</span></div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell">Coût mensuel</div>
+      <div class="compare-cell highlight" style="color:var(--brand);font-weight:600">Dès 99$</div>
+      <div class="compare-cell"><span class="compare-meh">2 500$ +</span></div>
+      <div class="compare-cell" style="color:var(--green);font-weight:600">Gratuit</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell">Prospects réellement capturés</div>
+      <div class="compare-cell highlight" style="color:var(--green);font-weight:600">100%</div>
+      <div class="compare-cell"><span class="compare-meh">~70%</span></div>
+      <div class="compare-cell" style="color:var(--red);font-weight:600">~5%</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section" id="pricing">
+  <div class="pricing-header">
+    <div class="eyebrow reveal" style="justify-content:center">Tarifs</div>
+    <h2 class="section-title reveal">Tarification simple.<br>Sans engagement.</h2>
+    <p class="section-sub reveal">Commencez avec un essai gratuit. Résiliez quand vous voulez. Un seul client couvre votre abonnement pendant des mois.</p>
+  </div>
+  <div class="pricing-toggle reveal">
+    <span class="pricing-toggle-label active" id="annual-label" onclick="setPricing('annual')">Annuel</span>
+    <div class="pricing-toggle-switch" id="pricing-switch" onclick="togglePricingSwitch()"></div>
+    <span class="pricing-toggle-label" id="monthly-label" onclick="setPricing('monthly')">Mensuel</span>
+    <span class="pricing-save-tag" id="save-tag">Économisez ~17%</span>
+  </div>
+  <div class="pricing-grid-3">
+    <div class="pricing-card reveal">
+      <div class="plan-name">Starter</div>
+      <div class="plan-price" id="starter-price">$82<span>/mo</span></div>
+      <div class="plan-currency" id="starter-billing">Facturé annuellement (984$/an)</div>
+      <div class="plan-desc" id="starter-mins">100 min/mois incluses · ~33 prospects/mois</div>
+      <div class="plan-overage">Dépassement : <strong>0,30$/min</strong></div>
+      <ul class="plan-features">
+        <li>100 minutes d'appel IA/mois</li>
+        <li>Anglais seulement</li>
+        <li>5 branches d'appel</li>
+        <li>Nom de secrétaire personnalisé</li>
+        <li>Synchronisation Google Calendar</li>
+        <li>Réservation de rendez-vous</li>
+        <li>Résumés d'appels par SMS</li>
+        <li>Enregistrement &amp; réécoute des appels</li>
+        <li>Suivi de base des prospects (historique 30 jours)</li>
+        <li>Support par courriel</li>
+      </ul>
+      <a href="https://app.callchloe.ai/signup?plan=starter" class="plan-cta secondary">Commencer l'essai gratuit →</a>
+    </div>
+    <div class="pricing-card featured reveal">
+      <div class="featured-tag">Le plus populaire</div>
+      <div class="plan-name">Standard</div>
+      <div class="plan-price" id="standard-price">$166<span>/mo</span></div>
+      <div class="plan-currency" id="standard-billing">Facturé annuellement (1 992$/an)</div>
+      <div class="plan-desc" id="standard-mins">500 min/mois incluses · ~166 prospects/mois</div>
+      <div class="plan-overage">Dépassement : <strong>0,25$/min</strong></div>
+      <ul class="plan-features">
+        <li>500 minutes d'appel IA/mois</li>
+        <li>Anglais ou français</li>
+        <li>Les 11 branches d'appel</li>
+        <li>Google Calendar sync</li>
+        <li>Résumés d'appels SMS + courriel</li>
+        <li>Alertes prospects chauds</li>
+        <li>Call recording &amp; playback</li>
+        <li>Intelligence complète des prospects &amp; pipeline</li>
+        <li>Campagnes SMS &amp; courriel</li>
+        <li>Configuration en moins de 24 heures</li>
+      </ul>
+      <a href="https://app.callchloe.ai/signup?plan=standard" class="plan-cta primary">Commencer l'essai gratuit →</a>
+    </div>
+    <div class="pricing-card reveal">
+      <div class="plan-name">Pro</div>
+      <div class="plan-price" id="pro-price">$291<span>/mo</span></div>
+      <div class="plan-currency" id="pro-billing">Facturé annuellement (3 492$/an)</div>
+      <div class="plan-desc" id="pro-mins">1 000 min/mois incluses · ~333 prospects/mois</div>
+      <div class="plan-overage">Dépassement : <strong>0,20$/min</strong></div>
+      <ul class="plan-features">
+        <li>Tout ce qui est dans Standard</li>
+        <li>1 000 minutes d'appel IA/mois</li>
+        <li>Bilingue AN + FR détection automatique</li>
+        <li>Google Calendar &amp; Calendly</li>
+        <li>Confirmation par courriel aux appelants</li>
+        <li>Rapport de performance mensuel</li>
+        <li>Accès au programme de parrainage</li>
+        <li>Configuration prioritaire en 24h</li>
+        <li>Appel d'intégration dédié</li>
+        <li>Support prioritaire</li>
+      </ul>
+      <a href="https://app.callchloe.ai/signup?plan=pro" class="plan-cta secondary">Commencer Pro →</a>
+    </div>
+  </div>
+  <div style="max-width:860px;margin:20px auto 0;text-align:center;">
+    <p style="font-size:14px;color:var(--muted);line-height:1.6;">Besoin d'un forfait personnalisé pour votre équipe ou courtage ? <a href="mailto:hello@callchloe.ai?subject=Custom%20Plan%20Inquiry" style="color:var(--brand);font-weight:600;text-decoration:underline;">Contactez notre équipe de vente →</a></p>
+  </div>
+  <div class="pricing-notes reveal">
+    <p><strong>Les estimations de prospects/mois</strong> sont basées sur une durée d'appel moyenne d'environ 3 minutes.</p>
+    <p><strong>Essai gratuit :</strong> 25 minutes incluses avec chaque forfait. Carte de crédit requise. Résiliez avant la fin de votre essai — aucuns frais.</p>
+    <p><strong>Forfaits annuels :</strong> Facturés annuellement en un seul paiement. Garantie de remboursement de 30 jours.</p>
+    <p><strong>Forfaits mensuels :</strong> Facturés mensuellement, résiliez quand vous voulez. Aucuns frais de résiliation.</p>
+    <p><strong>Forfaits de recharge :</strong> Besoin de plus de minutes ? Achetez à tout moment — 50 min / 30$, 100 min / 50$, 250 min / 100$.</p>
+    <p>Besoin d'un forfait personnalisé pour votre équipe ou courtage ? <a href="mailto:hello@callchloe.ai">Contactez-nous →</a></p>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <div class="testimonials-header"><div class="eyebrow reveal">Témoignages</div><h2 class="section-title reveal">Les courtiers adorent<br>leur secrétaire.</h2></div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p class="testimonial-text">"J'ai réservé 3 visites ma première semaine que j'aurais complètement manquées. Chloé s'est remboursée en une seule transaction. Je ne reviendrai jamais à la messagerie vocale."</p>
+      <div class="testimonial-author"><div class="author-av" style="background:linear-gradient(135deg,#3B82F6,#1D4ED8)">MR</div><div><div class="author-name">Marc Rioux</div><div class="author-role">RE/MAX, Montreal QC</div></div></div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p class="testimonial-text">"La fonction bilingue est incroyable. Mes clients francophones ont une expérience parfaite et je ne manque rien. Ça vaut chaque centime pour les courtiers au Québec."</p>
+      <div class="testimonial-author"><div class="author-av" style="background:linear-gradient(135deg,#10B981,#059669)">SL</div><div><div class="author-name">Sandra Leclerc</div><div class="author-role">Royal LePage, Quebec City</div></div></div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p class="testimonial-text">"La configuration a pris 4 minutes. Ma secrétaire était en ligne le soir même. Les résumés d'appels sont incroyablement détaillés — je sais toujours exactement qui a appelé et pourquoi."</p>
+      <div class="testimonial-author"><div class="author-av" style="background:linear-gradient(135deg,#F59E0B,#D97706)">JT</div><div><div class="author-name">James Thornton</div><div class="author-role">Century 21, Toronto ON</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROI -->
+<section class="roi-section">
+  <div class="roi-inner">
+    <div class="eyebrow reveal">Calculateur de ROI</div>
+    <h2 class="section-title reveal">Combien vous coûtent<br>vos appels manqués ?</h2>
+    <p class="section-sub reveal">Entrez vos chiffres et voyez ce que valent vraiment les appels sans réponse.</p>
+    <div class="roi-card reveal">
+      <div class="roi-inputs">
+        <div class="roi-input-group"><label>Commission moyenne ($)</label><input type="number" id="commission" value="9000" oninput="calcROI()" /></div>
+        <div class="roi-input-group"><label>Appels manqués / semaine</label><input type="number" id="missed" value="5" oninput="calcROI()" /></div>
+      </div>
+      <div class="roi-result">
+        <div class="roi-result-label">Revenus annuels potentiels à risque</div>
+        <div class="roi-result-number" id="roi-output"><span>$</span>1,170,000</div>
+        <div class="roi-result-sub">Chloé commence à seulement 99$/mois. C'est 1 188$/an pour protéger tout ça.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ (10 items) -->
+<section class="faq-section" id="faq">
+  <div class="faq-inner">
+    <div class="faq-header"><div class="eyebrow reveal">FAQ</div><h2 class="section-title reveal">Questions fréquentes.</h2></div>
+    <div class="faq-item reveal">
+      <button class="faq-q" onclick="toggleFaq(this)">Dois-je changer mon numéro de téléphone ?<span class="faq-chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></button>
+      <div class="faq-a">Non — vous gardez votre numéro existant. Vous activez simplement le transfert d'appel quand vous ne pouvez pas répondre (sur iOS ou Android, ça prend environ 30 secondes). Vos appels sont transférés à votre numéro Chloé et elle s'occupe du reste.</div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-q" onclick="toggleFaq(this)">Et si un appelant veut parler à une vraie personne ?<span class="faq-chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></button>
+      <div class="faq-a">Votre secrétaire capture immédiatement leur nom et numéro de téléphone et leur dit que vous les rappellerez personnellement. Elle ne prétend jamais être vous — elle est transparente sur le fait qu'elle est votre assistante et que vous les recontacterez.</div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-q" onclick="toggleFaq(this)">Puis-je choisir le nom de ma secrétaire ?<span class="faq-chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></button>
+      <div class="faq-a">Oui — vous la nommez comme vous voulez. Sophie, Marie, Claire, Jade — le nom que vous préférez. Les appelants entendent votre marque, pas la nôtre. Le nom « Chloé » n'apparaît jamais à vos clients.</div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-q" onclick="toggleFaq(this)">Y a-t-il un contrat ou un engagement ?<span class="faq-chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></button>
+      <div class="faq-a">Aucun contrat, aucuns frais de résiliation. Les forfaits mensuels sont sans engagement — résiliez quand vous voulez depuis votre tableau de bord. Les forfaits annuels incluent une garantie de remboursement de 30 jours.</div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-q" onclick="toggleFaq(this)">Est-ce que ça fonctionne en français ?<span class="faq-chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></button>
+      <div class="faq-a">Oui ! Avec le forfait Standard, votre secrétaire opère dans une langue — anglais OU français (vous choisissez lors de la configuration). Avec le forfait Pro, votre secrétaire est entièrement bilingue AN + FR avec détection automatique de la langue — elle change couramment en cours de conversation selon la langue de l'appelant. Essentiel pour les courtiers au Québec et dans les marchés bilingues.</div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-q" onclick="toggleFaq(this)">Combien de temps prend la configuration ?<span class="faq-chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></button>
+      <div class="faq-a">Tous les forfaits sont en ligne en moins de 24 heures. Après votre achat, vous recevrez votre numéro de téléphone Chloé et les instructions de configuration par courriel. Les courtiers avec le forfait Pro bénéficient aussi d'un appel d'intégration dédié pour peaufiner leur script et paramètres.</div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-q" onclick="toggleFaq(this)">Que se passe-t-il si je dépasse mes minutes incluses ?<span class="faq-chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></button>
+      <div class="faq-a">Les minutes de dépassement sont facturées à 0,30$/min sur Starter, 0,25$/min sur Standard et 0,20$/min sur Pro. Vous recevrez des notifications à 80% et 100% d'utilisation. Vous pouvez aussi acheter des minutes supplémentaires à l'avance depuis votre tableau de bord à des tarifs réduits.</div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-q" onclick="toggleFaq(this)">Y a-t-il un essai gratuit ?<span class="faq-chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></button>
+      <div class="faq-a">Oui — chaque forfait commence avec un essai gratuit incluant 25 minutes. Une carte de crédit est requise pour démarrer l'essai, mais vous ne serez pas facturé tant que vos minutes ne sont pas utilisées. Résiliez quand vous voulez avant la fin de votre essai — aucuns frais.</div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-q" onclick="toggleFaq(this)">Puis-je utiliser Chloé pour une équipe ou un courtage ?<span class="faq-chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></button>
+      <div class="faq-a">Chaque abonnement est pour un courtier avec une secrétaire personnalisée. Si vous êtes chef d'équipe ou courtier et souhaitez équiper plusieurs agents, contactez-nous à hello@callchloe.ai pour les tarifs d'équipe et l'intégration en lot.</div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-q" onclick="toggleFaq(this)">Chloé s'intègre-t-elle à mon CRM ?<span class="faq-chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></button>
+      <div class="faq-a">Les intégrations CRM arrivent bientôt. Actuellement, les résumés d'appels sont livrés par SMS et courriel, que vous pouvez facilement transférer dans la plupart des CRM. Nous développons des intégrations natives avec Follow Up Boss, kvCORE et LionDesk — inscrivez-vous sur la liste d'attente dans votre tableau de bord.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER CTA -->
+<section class="footer-cta">
+  <h2>Votre prochain client est en train d'appeler.</h2>
+  <p>Chloé répond, réserve la visite et vous envoie le prospect — pendant que vous vous concentrez sur la conclusion.</p>
+  <div class="demo-number"><a href="tel:+18885145399">Essayez la démo → +1(888) 514-5399</a></div>
+  <div class="footer-cta-btns">
+    <a href="https://app.callchloe.ai/signup" class="btn-white">Essayer Chloé gratuitement →</a>
+    <a href="#demo" class="btn-white-outline"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg> Écouter la démo</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="https://callchloe.ai" class="logo">call<span>chloe</span>.ai</a>
+        <div class="footer-tagline">Votre secrétaire. Votre nom.<br>Toujours disponible.</div>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col"><h4>Produit</h4><ul><li><a href="#how">Comment ça marche</a></li><li><a href="#features">Fonctionnalités</a></li><li><a href="#pricing">Tarifs</a></li><li><a href="#demo">Démo en direct</a></li></ul></div>
+        <div class="footer-col"><h4>Entreprise</h4><ul><li><a href="https://callchloe.ai/support">Support</a></li><li><a href="https://callchloe.ai/privacy">Politique de confidentialité</a></li><li><a href="https://callchloe.ai/terms">Conditions d'utilisation</a></li><li><a href="https://callchloe.ai/fair-use">Politique d'usage équitable</a></li></ul></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 callchloe.ai — Tous droits réservés.</p>
+      <p><a href="https://callchloe.ai/privacy">Confidentialité</a> · <a href="https://callchloe.ai/terms">Conditions</a> · <a href="https://callchloe.ai/fair-use">Usage équitable</a> · <a href="mailto:hello@callchloe.ai">hello@callchloe.ai</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu
+  function toggleMobileMenu() {
+    document.getElementById('mobile-menu').classList.toggle('open');
+    document.querySelector('.hamburger').classList.toggle('open');
+  }
+
+  // Nav scroll
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Scroll reveal
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // FAQ
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  }
+
+  // ROI
+  function calcROI() {
+    const c = parseFloat(document.getElementById('commission').value) || 0;
+    const m = parseFloat(document.getElementById('missed').value) || 0;
+    const annual = c * m * 0.05 * 52;
+    document.getElementById('roi-output').innerHTML = '<span>$</span>' + Math.round(annual).toLocaleString();
+  }
+
+  // Pricing toggle
+  let isAnnual = true;
+  function setPricing(mode) { isAnnual = mode === 'annual'; updatePricing(); }
+  function togglePricingSwitch() { isAnnual = !isAnnual; updatePricing(); }
+  function updatePricing() {
+    const sw = document.getElementById('pricing-switch');
+    const al = document.getElementById('annual-label');
+    const ml = document.getElementById('monthly-label');
+    const st = document.getElementById('save-tag');
+    if (isAnnual) {
+      sw.classList.remove('monthly'); al.classList.add('active'); ml.classList.remove('active'); st.style.display = '';
+      document.getElementById('starter-price').innerHTML = '$82<span>/mo</span>';
+      document.getElementById('starter-billing').textContent = 'Facturé annuellement (984$/an — économisez 204$)';
+      document.getElementById('standard-price').innerHTML = '$166<span>/mo</span>';
+      document.getElementById('standard-billing').textContent = 'Facturé annuellement (1 992$/an — économisez 396$)';
+      document.getElementById('pro-price').innerHTML = '$291<span>/mo</span>';
+      document.getElementById('pro-billing').textContent = 'Facturé annuellement (3 492$/an — économisez 696$)';
+    } else {
+      sw.classList.add('monthly'); ml.classList.add('active'); al.classList.remove('active'); st.style.display = 'none';
+      document.getElementById('starter-price').innerHTML = '$99<span>/mo</span>';
+      document.getElementById('starter-billing').textContent = 'Facturé mensuellement, résiliez quand vous voulez';
+      document.getElementById('standard-price').innerHTML = '$199<span>/mo</span>';
+      document.getElementById('standard-billing').textContent = 'Facturé mensuellement, résiliez quand vous voulez';
+      document.getElementById('pro-price').innerHTML = '$349<span>/mo</span>';
+      document.getElementById('pro-billing').textContent = 'Facturé mensuellement, résiliez quand vous voulez';
+    }
+  }
+
+  // Audio Player (simulated)
+  const eqContainer = document.getElementById('audio-eq');
+  for (let i = 0; i < 20; i++) {
+    const bar = document.createElement('div');
+    bar.className = 'eq-bar paused';
+    bar.style.animationDelay = (Math.random() * 0.3).toFixed(2) + 's';
+    eqContainer.appendChild(bar);
+  }
+  let audioPlaying = false, audioProgress = 0, audioInterval = null;
+  const AUDIO_DURATION = 107;
+
+  function toggleAudio() {
+    audioPlaying = !audioPlaying;
+    const playIcon = document.getElementById('play-icon');
+    const pauseIcon = document.getElementById('pause-icon');
+    const bars = document.querySelectorAll('.eq-bar');
+    const btn = document.getElementById('play-btn');
+    if (audioPlaying) {
+      playIcon.style.display = 'none'; pauseIcon.style.display = 'block'; btn.classList.add('playing');
+      bars.forEach(b => b.classList.remove('paused'));
+      audioInterval = setInterval(() => {
+        audioProgress += 0.1;
+        if (audioProgress >= AUDIO_DURATION) { audioProgress = 0; toggleAudio(); return; }
+        updateAudioUI();
+      }, 100);
+    } else {
+      playIcon.style.display = 'block'; pauseIcon.style.display = 'none'; btn.classList.remove('playing');
+      bars.forEach(b => b.classList.add('paused'));
+      clearInterval(audioInterval);
+    }
+  }
+  function updateAudioUI() {
+    document.getElementById('audio-fill').style.width = (audioProgress / AUDIO_DURATION * 100) + '%';
+    const m = Math.floor(audioProgress / 60), s = Math.floor(audioProgress % 60);
+    document.getElementById('audio-current').textContent = m + ':' + String(s).padStart(2, '0');
+  }
+  function seekAudio(e) {
+    const rect = e.currentTarget.getBoundingClientRect();
+    audioProgress = ((e.clientX - rect.left) / rect.width) * AUDIO_DURATION;
+    updateAudioUI();
+  }
+
+  // Contact Sales — simplified to mailto (modal removed)
+</script>
+</body>
+</html>
